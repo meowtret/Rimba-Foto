@@ -22,8 +22,6 @@ from .photo_utils import candidate_layers, detect_photo_field
 
 PLUGIN_NAME = "Rimba Foto"
 THUMB_MM = 14
-NAME_PROPERTY = getattr(QgsSymbolLayer, "Property", QgsSymbolLayer)
-NAME_PROPERTY = getattr(NAME_PROPERTY, "Name", None) or QgsSymbolLayer.PropertyName
 
 
 class _LeaveFilter(QObject):
@@ -85,11 +83,8 @@ class RimbaFotoPlugin:
         self.restore_all_renderers()
         if self.canvas.mapTool() == self.tool:
             self.canvas.unsetMapTool(self.tool)
-        try:
-            self.canvas.viewport().removeEventFilter(self.leave_filter)
-            self.canvas.layersChanged.disconnect(self.tool.refresh_layers)
-        except Exception:
-            pass
+        self.canvas.viewport().removeEventFilter(self.leave_filter)
+        self.canvas.layersChanged.disconnect(self.tool.refresh_layers)
         if self.tool is not None:
             self.tool.preview.hide_preview()
             self.tool.preview.deleteLater()
@@ -151,7 +146,7 @@ class RimbaFotoPlugin:
         raster.setSize(THUMB_MM)
         raster.setSizeUnit(Qgis.RenderUnit.Millimeters)
         raster.setDataDefinedProperty(
-            NAME_PROPERTY, QgsProperty.fromField(field)
+            QgsSymbolLayer.Property.PropertyName, QgsProperty.fromField(field)
         )
         symbol = QgsMarkerSymbol()
         symbol.changeSymbolLayer(0, raster)

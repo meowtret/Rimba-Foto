@@ -385,13 +385,9 @@ class PhotoDialog(QDialog):
     def open_folder(self):
         if not self.current_path:
             return
-        if os.name == "nt" and os.path.exists(self.current_path):
-            import subprocess
-            subprocess.Popen(["explorer", "/select,", os.path.normpath(self.current_path)])
-        else:
-            folder = os.path.dirname(self.current_path)
-            if os.path.isdir(folder):
-                QDesktopServices.openUrl(QUrl.fromLocalFile(folder))
+        folder = os.path.dirname(self.current_path)
+        if os.path.isdir(folder):
+            QDesktopServices.openUrl(QUrl.fromLocalFile(folder))
 
     def copy_coordinate(self):
         if self.current_latlon:

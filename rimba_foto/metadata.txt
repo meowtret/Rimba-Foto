@@ -6,7 +6,7 @@ supportsQt6=True
 description=Lihat foto geotag langsung dari peta: arahkan kursor untuk pratinjau, klik untuk pop-up foto (geotagged photo viewer).
 about=Menampilkan foto geotag dari layer titik ketika titiknya disentuh atau diklik di kanvas peta. Bekerja langsung dengan hasil Processing > Import Geotagged Photos (field photo), atau layer titik lain yang punya field berisi path foto. Fitur: pratinjau thumbnail saat kursor diarahkan ke titik, jendela foto yang bisa diperbesar dengan orientasi EXIF otomatis, info waktu/koordinat (LU/LS, BT/BB)/ketinggian/arah bidikan, navigasi foto sebelumnya dan berikutnya sesuai urutan waktu, sorot titik aktif di peta, mode thumbnail foto di peta, buka foto atau folder, dan salin koordinat.
  English: Hover a geotagged photo point to see a thumbnail, click it to open the photo in a resizable pop-up with time, coordinates, altitude and bearing, step through photos in time order, or show all photos as thumbnails on the map. Works with the output of Import Geotagged Photos.
-version=0.1.0
+version=0.1.1
 author=Alfian (Ian)
 email=alfianq2@gmail.com
 tags=photo, foto, geotag, geotagged, exif, popup, viewer, field survey, indonesia
@@ -17,4 +17,5 @@ category=Plugins
 icon=icon.png
 experimental=True
 deprecated=False
-changelog=0.1.0 - Rilis pertama: pratinjau hover, pop-up foto, navigasi urut waktu, mode thumbnail di peta.
+changelog=0.1.1 - Perbaikan Qt6 (enum Property.PropertyName) dan lolos pemindaian keamanan: "Buka folder" kini memakai QDesktopServices.
+ 0.1.0 - Rilis pertama: pratinjau hover, pop-up foto, navigasi urut waktu, mode thumbnail di peta.

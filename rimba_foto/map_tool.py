@@ -5,6 +5,7 @@ from qgis.PyQt.QtCore import QTimer, Qt, pyqtSignal
 from qgis.PyQt.QtGui import QCursor
 from qgis.core import (
     QgsCoordinateTransform,
+    QgsCsException,
     QgsFeatureRequest,
     QgsGeometry,
     QgsProject,
@@ -60,7 +61,9 @@ class PhotoClickTool(QgsMapTool):
             to_map = QgsCoordinateTransform(layer.crs(), dest_crs, QgsProject.instance())
             try:
                 layer_rect = to_layer.transformBoundingBox(search_rect)
-            except Exception:
+            except QgsCsException:
+                layer_rect = None
+            if layer_rect is None:
                 continue
             request = QgsFeatureRequest().setFilterRect(layer_rect)
             if not with_attributes:
